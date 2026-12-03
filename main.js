@@ -125,7 +125,26 @@
     .join("");
 
   if (d.certifications && d.certifications.length) {
-    $("certs").innerHTML = d.certifications.map((c) => `<li class="cert reveal">${esc(c)}</li>`).join("");
+    $("certs").innerHTML = d.certifications
+      .map((c) => {
+        const body = `${c.logo ? `<span class="cert-logo"><img src="${esc(c.logo)}" alt="" /></span>` : ""}<span class="cert-info"><small>${esc(c.issuer)}</small><strong>${esc(c.title)}</strong></span>`;
+        return `<li class="reveal">${
+          c.image
+            ? `<button type="button" class="cert cert-open" data-src="${esc(c.image)}" data-title="${esc(c.issuer + " — " + c.title)}">${body}</button>`
+            : `<div class="cert">${body}</div>`
+        }</li>`;
+      })
+      .join("");
+    const box = $("lightbox");
+    $("certs").addEventListener("click", (e) => {
+      const b = e.target.closest(".cert-open");
+      if (!b) return;
+      $("lightboxImg").src = b.dataset.src;
+      $("lightboxImg").alt = `Certificate: ${b.dataset.title}`;
+      box.showModal();
+    });
+    $("lightboxClose").addEventListener("click", () => box.close());
+    box.addEventListener("click", (e) => e.target === box && box.close());
   } else {
     $("certificates").remove();
     document.querySelector('a[href="#certificates"]').parentElement.remove();
