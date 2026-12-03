@@ -127,7 +127,7 @@
   if (d.certifications && d.certifications.length) {
     $("certs").innerHTML = d.certifications
       .map((c) => {
-        const body = `${c.logo ? `<span class="cert-logo"><img src="${esc(c.logo)}" alt="" /></span>` : ""}<span class="cert-info"><small>${esc(c.issuer)}</small><strong>${esc(c.title)}</strong></span>`;
+        const body = `${c.logo ? `<span class="cert-logo"><img src="${esc(c.logo)}" alt="" /></span>` : ""}<span class="cert-info"><small>${esc(c.issuer)}</small><strong>${esc(c.title)}</strong>${c.date ? `<span class="cert-date">${esc(c.date)}</span>` : ""}</span>`;
         return `<li class="reveal">${
           c.image
             ? `<button type="button" class="cert cert-open" data-src="${esc(c.image)}" data-title="${esc(c.issuer + " — " + c.title)}">${body}</button>`

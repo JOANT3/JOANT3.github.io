@@ -235,6 +235,7 @@ h1 {
 .cert-info { display: flex; flex-direction: column; min-width: 0; }
 .cert-info small { color: var(--accent-2); font-size: .78rem; }
 .cert-info strong { font-weight: 600; font-size: .92rem; line-height: 1.4; }
+.cert-date { color: var(--muted); font-size: .8rem; margin-top: 2px; }
 .lightbox { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; max-height: 92vh; overflow: visible; }
 .lightbox::backdrop { background: rgba(0, 0, 0, .85); }
 .lightbox img { display: block; max-width: 94vw; max-height: 88vh; border-radius: 8px; background: #fff; }
