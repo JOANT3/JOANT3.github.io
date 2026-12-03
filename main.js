@@ -109,7 +109,7 @@
   $("filters").addEventListener("click", (e) => {
     const btn = e.target.closest(".filter");
     if (!btn) return;
-    document.querySelectorAll(".filter").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("#filters .filter").forEach((b) => b.classList.toggle("active", b === btn));
     const cat = btn.dataset.cat;
     document.querySelectorAll("#gallery [data-cat]").forEach((el) => {
       el.classList.toggle("hide", cat !== "All" && el.dataset.cat !== cat);
@@ -125,8 +125,11 @@
     .join("");
 
   if (d.certifications && d.certifications.length) {
-    $("certs").innerHTML = d.certifications.map((c) => `<li class="reveal">${esc(c)}</li>`).join("");
-  } else $("certsWrap").remove();
+    $("certs").innerHTML = d.certifications.map((c) => `<li class="cert reveal">${esc(c)}</li>`).join("");
+  } else {
+    $("certificates").remove();
+    document.querySelector('a[href="#certificates"]').parentElement.remove();
+  }
 
   /* ---------- TYPING EFFECT ---------- */
   const typedEl = $("typed");
